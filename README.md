@@ -1,11 +1,25 @@
-# Aburvann.github.io
+# Aburvan Pandian's research portfolio
 
-Personal research portfolio for Aburvan Pandian, featuring selected work in LLM safety, multilingual evaluation, and continual learning.
+Open `index.html` in a browser to preview the portfolio. Keep `styles.css` and
+the `assets` folder beside it. The site uses plain HTML and CSS and requires
+no dependencies or build commands.
 
-## Site content
+## Publish on GitHub Pages
 
-The landing page is `index.html`; its layout and responsive styles are in `styles.css`. Project illustrations are in `assets/`.
+1. In GitHub, create a public repository named `Aburvann.github.io`, or use
+   that repository if you already have it.
+2. Upload the contents of this package to the repository root. In the file
+   listing, `index.html`, `styles.css`, and `assets/` should appear at the top
+   level. Commit the files to `main`.
+3. Open **Settings → Pages**. Under **Build and deployment**, select
+   **Deploy from a branch**, then **main** and **/(root)**. Save.
+4. After GitHub Pages finishes deploying, open https://aburvann.github.io/.
 
-The site is published with GitHub Pages from the `main` branch at the repository root:
+[GitHub Pages setup guide](https://docs.github.com/en/pages/quickstart)
 
-<https://Aburvann.github.io/>
+## Edit your details
+
+- Update the bio, projects, and profile links in `index.html`.
+- Change the palette and layout in `styles.css`.
+- To add a public résumé later, place the PDF in `assets/` and link to it
+  from the profile links in `index.html`.
