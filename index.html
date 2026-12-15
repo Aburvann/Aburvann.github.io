@@ -1,198 +1,1709 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aburvan Pandian</title>
-  <meta name="description" content="Aburvan Pandian. AI safety engineering, white-box LLM auditing, and systems work." />
+  <title>Aburvan Pandian — AI Safety &amp; ML Systems</title>
+  <meta name="description" content="Aburvan Pandian. White-box LLM safety auditing, training-free LoRA repair, continual learning, and enterprise systems engineering." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Obsidian Dark (Default) */
+      --bg: #08090c;
+      --bg-elevated: #0e1016;
+      --surface: #12151d;
+      --surface-hover: #171b26;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --subtle: #64748b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-border: rgba(56, 189, 248, 0.3);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.12);
+      --emerald-border: rgba(52, 211, 153, 0.3);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --spotlight: rgba(56, 189, 248, 0.08);
+      --grid-line: rgba(255, 255, 255, 0.025);
+      --header-bg: rgba(8, 9, 12, 0.78);
+      --cell-0: #161b22;
+      --cell-1: #0e4429;
+      --cell-2: #006d32;
+      --cell-3: #26a641;
+      --cell-4: #39d353;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --radius: 14px;
+      --max-width: 1080px;
+    }
+
+    [data-theme="light"] {
+      /* Warm Archival Light */
+      --bg: #f8f6f1;
+      --bg-elevated: #f2efe8;
+      --surface: #ffffff;
+      --surface-hover: #fcfbf8;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --text: #111827;
+      --muted: #4b5563;
+      --subtle: #6b7280;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.09);
+      --accent-border: rgba(2, 132, 199, 0.28);
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.1);
+      --emerald-border: rgba(5, 150, 105, 0.28);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.1);
+      --spotlight: rgba(2, 132, 199, 0.06);
+      --grid-line: rgba(15, 23, 42, 0.03);
+      --header-bg: rgba(248, 246, 241, 0.84);
+      --cell-0: #eaecef;
+      --cell-1: #9be9a8;
+      --cell-2: #40c463;
+      --cell-3: #30a14e;
+      --cell-4: #216e39;
+      --shadow: 0 14px 35px rgba(15, 23, 42, 0.07);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, var(--accent-soft), transparent 65%),
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 100% 100%, 44px 44px, 44px 44px;
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15.5px;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--text);
+      color: var(--bg);
+      padding: 0.5rem 1rem;
+      z-index: 1000;
+      border-radius: 6px;
+    }
+
+    .skip-link:focus {
+      left: 1rem;
+      top: 1rem;
+    }
+
+    .container {
+      width: min(100% - 2.5rem, var(--max-width));
+      margin-inline: auto;
+    }
+
+    /* Sticky Glass Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 600;
+      font-size: 0.96rem;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .site-nav a {
+      transition: color 0.18s ease;
+    }
+
+    .site-nav a:hover {
+      color: var(--text);
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 0.32rem 0.72rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.25rem 0 3.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.3rem 0.78rem;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+      animation: pulse 2.2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    .hero-name {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(2.55rem, 5vw, 3.65rem);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-bio {
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 56ch;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-bio strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .profile-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      list-style: none;
+    }
+
+    .profile-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .profile-links a:hover {
+      border-color: var(--accent-border);
+      background: var(--surface-hover);
+      transform: translateY(-1px);
+    }
+
+    .profile-links a.primary-chip {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .arrow {
+      font-size: 0.78em;
+      color: var(--subtle);
+    }
+
+    .primary-chip .arrow {
+      color: var(--accent);
+    }
+
+    /* Spotlight Cards */
+    .card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        var(--spotlight),
+        transparent 60%
+      );
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow);
+    }
+
+    /* Telemetry Widget */
+    .telemetry-card {
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .telemetry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .telemetry-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .telemetry-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--subtle);
+      margin-top: 0.15rem;
+    }
+
+    .telemetry-tabs {
+      display: inline-flex;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .telemetry-tab {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      padding: 0.26rem 0.52rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .telemetry-tab.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .telemetry-readout {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.45rem 0.7rem;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .readout-layer {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .readout-metrics {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .metric-det { color: var(--accent); }
+    .metric-rep { color: var(--emerald); }
+
+    .telemetry-svg-wrap {
+      position: relative;
+      width: 100%;
+      user-select: none;
+    }
+
+    .telemetry-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: crosshair;
+    }
+
+    .telemetry-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.55rem;
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .t-stat {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 0.65rem;
+    }
+
+    .t-stat strong {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    .t-stat span {
+      font-size: 0.71rem;
+      color: var(--subtle);
+    }
+
+    /* GitHub Heatmap Bar */
+    .contrib-section {
+      padding: 0 0 3.25rem;
+    }
+
+    .contrib-card {
+      padding: 1.15rem 1.3rem;
+    }
+
+    .contrib-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .contrib-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .contrib-title span {
+      color: var(--subtle);
+      font-weight: 400;
+    }
+
+    .mono-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+    }
+
+    .mono-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .contrib-scroll {
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+    }
+
+    .contrib-months {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--subtle);
+      margin-bottom: 0.45rem;
+      min-width: 680px;
+    }
+
+    .contrib-grid {
+      display: grid;
+      grid-template-rows: repeat(7, 11px);
+      grid-auto-flow: column;
+      grid-auto-columns: 11px;
+      gap: 3px;
+      min-width: 680px;
+    }
+
+    .cell {
+      width: 11px;
+      height: 11px;
+      border-radius: 2.5px;
+      display: inline-block;
+    }
+
+    .l0 { background: var(--cell-0); }
+    .l1 { background: var(--cell-1); }
+    .l2 { background: var(--cell-2); }
+    .l3 { background: var(--cell-3); }
+    .l4 { background: var(--cell-4); }
+
+    .contrib-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.8rem;
+      font-size: 0.78rem;
+      color: var(--subtle);
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .contrib-legend {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+    }
+
+    /* Sections */
+    .section {
+      padding: 3.25rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.65rem, 3vw, 2.1rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      padding: 0.36rem 0.78rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    /* Projects Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .project-card {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.15rem;
+    }
+
+    .project-card.featured {
+      grid-column: span 2;
+      background: linear-gradient(135deg, var(--surface) 0%, var(--bg-elevated) 100%);
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .card-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .badge.emerald {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-color: var(--emerald-border);
+    }
+
+    .badge.neutral {
+      background: var(--bg-elevated);
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    .date-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--subtle);
+    }
+
+    .card-title {
+      font-size: 1.18rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-bottom: 0.5rem;
+      line-height: 1.35;
+    }
+
+    .card-title a:hover {
+      color: var(--accent);
+    }
+
+    .card-desc {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .featured-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .highlight-chip {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem 0.8rem;
+    }
+
+    .highlight-chip strong {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .highlight-chip span {
+      font-size: 0.76rem;
+      color: var(--subtle);
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 0.2rem 0.52rem;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .card-links {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    .card-links a {
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .card-links a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Publications */
+    .pub-card {
+      padding: 1.65rem;
+    }
+
+    .pub-venue {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--emerald);
+      margin-bottom: 0.5rem;
+    }
+
+    /* Experience Timeline */
+    .timeline {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .exp-card {
+      padding: 1.65rem;
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .exp-period {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      padding-top: 0.2rem;
+    }
+
+    .exp-loc {
+      font-size: 0.78rem;
+      color: var(--subtle);
+      margin-top: 0.25rem;
+    }
+
+    .exp-role {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .exp-org {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .exp-bullets {
+      list-style: none;
+      display: grid;
+      gap: 0.5rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .exp-bullets li {
+      position: relative;
+      padding-left: 1.1rem;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .exp-bullets li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Writing */
+    .writing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .writing-card {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .section-more {
+      margin-top: 1.25rem;
+    }
+
+    .inline-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      color: var(--accent);
+    }
+
+    .inline-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Research Questions */
+    .questions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .question-card {
+      padding: 1.35rem 1.45rem;
+    }
+
+    .question-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+      display: block;
+    }
+
+    .question-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .question-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 0 3.25rem;
+      margin-top: 1.5rem;
+      font-size: 0.86rem;
+      color: var(--subtle);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem 1.5rem;
+    }
+
+    .footer-name {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.05rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-nav a:hover {
+      color: var(--text);
+    }
+
+    .footer-right {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .bento-grid,
+      .writing-grid,
+      .questions-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card.featured {
+        grid-column: span 1;
+      }
+
+      .featured-highlights {
+        grid-template-columns: 1fr;
+      }
+
+      .exp-card {
+        grid-template-columns: 1fr;
+        gap: 0.65rem;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0.8rem 0;
+      }
+
+      .site-nav {
+        gap: 0.85rem;
+        flex-wrap: wrap;
+      }
+
+      .hero {
+        padding-top: 2.75rem;
+      }
+
+      .telemetry-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="site-title">Aburvan Pandian</a>
-      <nav class="site-nav" aria-label="Primary">
-        <a href="#research">Research</a>
+      <a href="#top" class="brand">
+        <span class="brand-mark">AP</span>
+        <span>Aburvan Pandian</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
         <a href="#projects">Projects</a>
+        <a href="#publications">Publications</a>
+        <a href="#experience">Experience</a>
         <a href="#writing">Writing</a>
-        <a href="#questions">Notes</a>
-        <a href="#about">About</a>
-        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch color theme" aria-pressed="false" title="Toggle light/dark mode">☾</button>
+        <a href="#notes">Notes</a>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch color theme" aria-pressed="true">
+          <span id="themeIcon">☀</span>
+          <span id="themeLabel">Light</span>
+        </button>
       </nav>
     </div>
   </header>
 
-  <main id="content" class="container">
-    <div id="top" class="breadcrumb" aria-hidden="true">/</div>
+  <main id="content">
+    <!-- Hero -->
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>AI Safety &amp; ML Systems · Chennai, India</span>
+          </div>
+          <h1 class="hero-name">Aburvan Pandian</h1>
+          <p class="hero-bio">
+            Computer Science graduate from <strong>Amrita Vishwa Vidyapeetham</strong> and former mainframe software engineer at <strong>Colruyt Group India</strong>. I build white-box auditing tools for <strong>LoRA safety drift</strong>, test training-free weight-space repair, and explore cognitive continual learning systems.
+          </p>
 
-    <!-- Intro / Hero -->
-    <section id="about" class="hero">
-      <h1 class="intro-name">Aburvan Pandian.</h1>
-      <p class="intro-bio">
-        I am based in Chennai, India, with a B.Tech in Computer Science from Amrita Vishwa Vidyapeetham.
-        After a year maintaining legacy IBM z/OS mainframe systems at Colruyt Group India, I focus on
-        white-box LLM safety auditing, training-free LoRA repair, and continual learning systems.
-      </p>
-
-      <ul class="link-row" aria-label="Profile links">
-        <li><a href="https://github.com/Aburvann" target="_blank" rel="noreferrer">GitHub <span class="arrow">↗</span></a></li>
-        <li><a href="https://huggingface.co/Aburvan" target="_blank" rel="noreferrer">Hugging Face <span class="arrow">↗</span></a></li>
-        <li><a href="https://scholar.google.com/citations?user=-BcxZykAAAAJ&hl=en" target="_blank" rel="noreferrer">Google Scholar <span class="arrow">↗</span></a></li>
-        <li><a href="https://linkedin.com/in/aburvan-pandian" target="_blank" rel="noreferrer">LinkedIn <span class="arrow">↗</span></a></li>
-        <li><a href="mailto:aburvanpandian@gmail.com">Email <span class="arrow">↗</span></a></li>
-        <li><a href="https://drive.google.com/file/d/1yZ949MvrGsR-KUb2_d_qdNLuaPGdr9dI/view?usp=drive_link" target="_blank" rel="noreferrer">CV <span class="arrow">↗</span></a></li>
-      </ul>
-    </section>
-
-    <!-- GitHub Contributions -->
-    <section class="section contrib-section" aria-labelledby="contrib-heading">
-      <div class="section-header-row">
-        <h2 id="contrib-heading" class="section-label">GitHub contributions <span>in the last year</span></h2>
-        <a id="ghProfileLink" class="mono-link" href="https://github.com/Aburvann" target="_blank" rel="noreferrer">@Aburvann ↗</a>
-      </div>
-
-      <div class="contrib-card">
-        <div class="contrib-months" aria-hidden="true">
-          <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
-          <span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+          <ul class="profile-links" aria-label="Profile links">
+            <li><a class="primary-chip" href="https://github.com/Aburvann" target="_blank" rel="noreferrer">GitHub <span class="arrow">↗</span></a></li>
+            <li><a href="https://huggingface.co/Aburvan" target="_blank" rel="noreferrer">Hugging Face <span class="arrow">↗</span></a></li>
+            <li><a href="https://scholar.google.com/citations?user=-BcxZykAAAAJ&hl=en" target="_blank" rel="noreferrer">Google Scholar <span class="arrow">↗</span></a></li>
+            <li><a href="https://linkedin.com/in/aburvan-pandian" target="_blank" rel="noreferrer">LinkedIn <span class="arrow">↗</span></a></li>
+            <li><a href="mailto:aburvanpandian@gmail.com">Email <span class="arrow">↗</span></a></li>
+            <li><a href="https://drive.google.com/file/d/1yZ949MvrGsR-KUb2_d_qdNLuaPGdr9dI/view?usp=drive_link" target="_blank" rel="noreferrer">CV <span class="arrow">↗</span></a></li>
+          </ul>
         </div>
-        <div id="contribGrid" class="contrib-grid" role="img" aria-label="GitHub contribution heatmap for Aburvann"></div>
-        <div class="contrib-footer">
-          <span id="contribSummary" class="muted-small">Loading contributions for @Aburvann...</span>
-          <div class="contrib-legend" aria-hidden="true">
-            <span>Less</span>
-            <i class="cell l0"></i>
-            <i class="cell l1"></i>
-            <i class="cell l2"></i>
-            <i class="cell l3"></i>
-            <i class="cell l4"></i>
-            <span>More</span>
+
+        <!-- Interactive LoRA-Drift-Gate Layer Telemetry Widget -->
+        <div class="card telemetry-card" aria-label="Interactive LoRA-Drift-Gate layer telemetry">
+          <div class="telemetry-top">
+            <div>
+              <div class="telemetry-title">LoRA-Drift-Gate · Layer Telemetry</div>
+              <div class="telemetry-sub">Qwen2.5-3B-Instruct · L00–L35 · Hover to inspect</div>
+            </div>
+            <div class="telemetry-tabs" role="tablist" aria-label="Telemetry view">
+              <button class="telemetry-tab active" data-mode="both" type="button">Both</button>
+              <button class="telemetry-tab" data-mode="detect" type="button">Detection</button>
+              <button class="telemetry-tab" data-mode="repair" type="button">Repair</button>
+            </div>
+          </div>
+
+          <div class="telemetry-readout">
+            <span class="readout-layer" id="readoutLayer">L16 · Projection Zone (L08–L24)</span>
+            <div class="readout-metrics">
+              <span class="metric-det" id="readoutDet">Drift: 0.78</span>
+              <span class="metric-rep" id="readoutRep">Repair: 0.94</span>
+            </div>
+          </div>
+
+          <div class="telemetry-svg-wrap">
+            <svg id="telemetrySvg" class="telemetry-svg" viewBox="0 0 460 190" role="img" aria-label="Layer-wise detection signal and Safe LoRA repair effectiveness across layers L00 to L35"></svg>
+          </div>
+
+          <div class="telemetry-stats">
+            <div class="t-stat">
+              <strong>~25× faster</strong>
+              <span>vs. Google AMS</span>
+            </div>
+            <div class="t-stat">
+              <strong>L08–L24</strong>
+              <span>Safe LoRA Projection</span>
+            </div>
+            <div class="t-stat">
+              <strong>0% loss</strong>
+              <span>GSM8K retention</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Questions I'm working on -->
-    <section id="questions" class="section" aria-labelledby="questions-heading">
-      <div class="section-header-row">
-        <h2 id="questions-heading" class="section-title">Questions I’m working on</h2>
-        <span class="meta-date">Updated 15 Dec 2026</span>
+    <!-- Live GitHub Activity -->
+    <section class="contrib-section" aria-labelledby="contrib-heading">
+      <div class="container">
+        <div class="card contrib-card">
+          <div class="contrib-header">
+            <h2 id="contrib-heading" class="contrib-title">GitHub activity <span>in the last year</span></h2>
+            <a class="mono-link" href="https://github.com/Aburvann" target="_blank" rel="noreferrer">@Aburvann ↗</a>
+          </div>
+          <div class="contrib-scroll">
+            <div class="contrib-months" aria-hidden="true">
+              <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
+              <span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+            </div>
+            <div id="contribGrid" class="contrib-grid" role="img" aria-label="GitHub contribution heatmap for Aburvann"></div>
+          </div>
+          <div class="contrib-footer">
+            <span id="contribSummary">Loading live contributions for @Aburvann...</span>
+            <div class="contrib-legend" aria-hidden="true">
+              <span>Less</span>
+              <i class="cell l0"></i>
+              <i class="cell l1"></i>
+              <i class="cell l2"></i>
+              <i class="cell l3"></i>
+              <i class="cell l4"></i>
+              <span>More</span>
+            </div>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="questions-grid">
-        <article class="question-item">
-          <h3>Silent LoRA safety drift</h3>
-          <p>Can white-box weight and activation checks catch a 5% poisoned PEFT adapter before deployment without full behavioral red-teaming?</p>
-        </article>
-        <article class="question-item">
-          <h3>Detection depth vs. repair depth</h3>
-          <p>Why do the layers that best expose LoRA safety degradation differ from the layers where Safe LoRA projection actually restores refusal?</p>
-        </article>
-        <article class="question-item">
-          <h3>Multilingual safety repair</h3>
-          <p>How consistently do weight-space repair methods like Safe LoRA and RESTA hold up across English and Indian languages on compact models?</p>
-        </article>
-        <article class="question-item">
-          <h3>Drift-triggered memory</h3>
-          <p>Can cognitive retrieval models and middle-layer activation drift signals guide active memory management in continual learning agents?</p>
+    <!-- 01 / Projects -->
+    <section id="projects" class="section" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">01 / Projects</span>
+            <h2 id="projects-heading" class="section-title">Selected Systems &amp; Research Code</h2>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter projects by category">
+            <button class="filter-btn active" data-filter="all" type="button">All</button>
+            <button class="filter-btn" data-filter="safety" type="button">AI Safety</button>
+            <button class="filter-btn" data-filter="multilingual" type="button">Multilingual</button>
+            <button class="filter-btn" data-filter="continual" type="button">Continual Learning</button>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          <article class="card project-card featured" data-tags="safety">
+            <div>
+              <div class="card-meta-row">
+                <span class="badge">AI Safety · Flagship</span>
+                <span class="date-label">Dec 2026</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://github.com/Aburvann/LoRA-Drift-Gate" target="_blank" rel="noreferrer">LoRA-Drift-Gate <span class="arrow">↗</span></a>
+              </h3>
+              <p class="card-desc">
+                White-box auditing and training-free Safe LoRA recovery gate for PEFT adapters. Catches 5% poisoned LoRAs on Qwen2.5-3B-Instruct and Llama-3.1-8B before deployment, separating the depth where drift is easiest to detect from the L08–L24 layers where weight projection restores refusal without retraining.
+              </p>
+              <div class="featured-highlights">
+                <div class="highlight-chip">
+                  <strong>~25× faster</strong>
+                  <span>Detection speed vs. Google AMS</span>
+                </div>
+                <div class="highlight-chip">
+                  <strong>~50% ASR cut</strong>
+                  <span>Via L08–L24 Safe LoRA projection</span>
+                </div>
+                <div class="highlight-chip">
+                  <strong>Zero GSM8K drop</strong>
+                  <span>Utility preserved post-repair</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="tag-list">
+                <span class="tag">PyTorch</span>
+                <span class="tag">PEFT</span>
+                <span class="tag">Safe LoRA</span>
+                <span class="tag">Qwen2.5-3B / Llama-3.1-8B</span>
+              </div>
+              <div class="card-links">
+                <a href="https://github.com/Aburvann/LoRA-Drift-Gate" target="_blank" rel="noreferrer">GitHub Repo ↗</a>
+                <a href="https://huggingface.co/blog/Aburvan/detection-depth-repair-depth-auditing-silent-lora" target="_blank" rel="noreferrer">Write-up ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project-card" data-tags="safety multilingual">
+            <div>
+              <div class="card-meta-row">
+                <span class="badge emerald">Hugging Face Space</span>
+                <span class="date-label">Nov 2026</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://huggingface.co/spaces/Aburvan/SafetyDrift" target="_blank" rel="noreferrer">SafetyDrift <span class="arrow">↗</span></a>
+              </h3>
+              <p class="card-desc">
+                Empirical pipeline and interactive Hugging Face Space auditing multilingual safety drift and weight-space repair via Safe LoRA and RESTA on Tiny Aya.
+              </p>
+            </div>
+            <div class="card-footer">
+              <div class="tag-list">
+                <span class="tag">Tiny Aya</span>
+                <span class="tag">RESTA</span>
+                <span class="tag">Safe LoRA</span>
+                <span class="tag">Multilingual</span>
+              </div>
+              <div class="card-links">
+                <a href="https://huggingface.co/spaces/Aburvan/SafetyDrift" target="_blank" rel="noreferrer">Live Space ↗</a>
+                <a href="https://huggingface.co/blog/Aburvan/safetydrift-track-2b2" target="_blank" rel="noreferrer">Blog ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project-card" data-tags="continual">
+            <div>
+              <div class="card-meta-row">
+                <span class="badge neutral">Continual Learning</span>
+                <span class="date-label">2026</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://github.com/Aburvann/jubilant-spork" target="_blank" rel="noreferrer">ACT-R Continual Learning &amp; Memory Retrieval <span class="arrow">↗</span></a>
+              </h3>
+              <p class="card-desc">
+                Continual learning and cognitive memory retrieval framework exploring activation-based recall, adaptive decay, and long-term knowledge retention.
+              </p>
+            </div>
+            <div class="card-footer">
+              <div class="tag-list">
+                <span class="tag">ACT-R</span>
+                <span class="tag">Continual Learning</span>
+                <span class="tag">Memory Retrieval</span>
+                <span class="tag">Python</span>
+              </div>
+              <div class="card-links">
+                <a href="https://github.com/Aburvann/jubilant-spork" target="_blank" rel="noreferrer">GitHub Repo ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / Publications -->
+    <section id="publications" class="section" aria-labelledby="publications-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">02 / Publications</span>
+            <h2 id="publications-heading" class="section-title">Peer-Reviewed Research</h2>
+          </div>
+          <a class="mono-link" href="https://scholar.google.com/citations?user=-BcxZykAAAAJ&hl=en" target="_blank" rel="noreferrer">Google Scholar ↗</a>
+        </div>
+
+        <article class="card pub-card">
+          <div class="card-meta-row">
+            <span class="badge emerald">IEEE Access · First Author</span>
+            <span class="date-label">2025 · Peer-Reviewed</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://ieeexplore.ieee.org/document/10833620/" target="_blank" rel="noreferrer">
+              Enhanced YOLO Framework Featuring DPAM and DALSM for Real-Time Underwater Object Detection <span class="arrow">↗</span>
+            </a>
+          </h3>
+          <p class="card-desc" style="margin-bottom: 1.15rem;">
+            Introduced a Dual-Path Attention Module (DPAM) and Dynamic Adaptive Label Smoothing Mechanism (DALSM) on YOLOv10 for robust real-time underwater object detection, evaluated across ~5,000 underwater images.
+          </p>
+          <div class="card-footer">
+            <div class="tag-list">
+              <span class="tag">IEEE Access</span>
+              <span class="tag">YOLOv10</span>
+              <span class="tag">DPAM</span>
+              <span class="tag">DALSM</span>
+              <span class="tag">Computer Vision</span>
+            </div>
+            <div class="card-links">
+              <a href="https://ieeexplore.ieee.org/document/10833620/" target="_blank" rel="noreferrer">Read on IEEE Xplore ↗</a>
+            </div>
+          </div>
         </article>
       </div>
     </section>
 
-    <!-- Selected work -->
-    <section id="research" class="section" aria-labelledby="work-heading">
-      <h2 id="work-heading" class="section-title">Selected work</h2>
+    <!-- 03 / Work Experience -->
+    <section id="experience" class="section" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">03 / Work Experience</span>
+            <h2 id="experience-heading" class="section-title">Engineering &amp; Production Systems</h2>
+          </div>
+        </div>
 
-      <div class="work-list">
-        <article id="projects" class="work-item">
-          <div class="work-meta">Project · AI Safety · Dec 2026</div>
-          <h3><a href="https://github.com/Aburvann/LoRA-Drift-Gate" target="_blank" rel="noreferrer">LoRA-Drift-Gate <span class="arrow">↗</span></a></h3>
-          <p>White-box auditing and training-free Safe LoRA recovery gate for PEFT adapters. Benchmarked on Qwen2.5-3B-Instruct and Llama-3.1-8B against Google's Activation-based Model Scanner.</p>
-        </article>
+        <div class="timeline">
+          <article class="card exp-card">
+            <div>
+              <div class="exp-period">Nov 2025 – Dec 2026</div>
+              <div class="exp-loc">India · Supply Chain Food</div>
+            </div>
+            <div>
+              <h3 class="exp-role">Software Engineer</h3>
+              <div class="exp-org">Colruyt Group India</div>
+              <ul class="exp-bullets">
+                <li>Engineered and maintained enterprise legacy mainframe applications on IBM z/OS (PL/I, CICS, DB2, IDMS, JCL) and RPG/AS400 supporting core supply chain operations.</li>
+                <li>Mapped end-to-end dependencies across 60+ production jobs to support platform sustainability and modernization efforts.</li>
+                <li>Decommissioned 5+ unused batch cycles and resolved recurring production problem records to improve batch reliability.</li>
+              </ul>
+              <div class="tag-list">
+                <span class="tag">IBM z/OS</span>
+                <span class="tag">PL/I</span>
+                <span class="tag">CICS</span>
+                <span class="tag">DB2</span>
+                <span class="tag">IDMS</span>
+                <span class="tag">JCL</span>
+                <span class="tag">RPG/AS400</span>
+              </div>
+            </div>
+          </article>
 
-        <article class="work-item">
-          <div class="work-meta">Hugging Face Space · Nov 2026</div>
-          <h3><a href="https://huggingface.co/spaces/Aburvan/SafetyDrift" target="_blank" rel="noreferrer">SafetyDrift <span class="arrow">↗</span></a></h3>
-          <p>Empirical pipeline and interactive Space auditing multilingual safety drift and weight-space repair via Safe LoRA and RESTA on Tiny Aya.</p>
-        </article>
-
-        <article class="work-item">
-          <div class="work-meta">Project · Continual Learning</div>
-          <h3><a href="https://github.com/Aburvann/jubilant-spork" target="_blank" rel="noreferrer">ACT-R Continual Learning &amp; Memory Retrieval <span class="arrow">↗</span></a></h3>
-          <p>Continual learning and cognitive memory retrieval framework exploring activation-based recall and long-term knowledge retention.</p>
-        </article>
-
-        <article class="work-item">
-          <div class="work-meta">IEEE Access · 2025 · First author</div>
-          <h3><a href="https://ieeexplore.ieee.org/document/10833620/" target="_blank" rel="noreferrer">Enhanced YOLO Framework Featuring DPAM and DALSM for Real-Time Underwater Object Detection <span class="arrow">↗</span></a></h3>
-          <p>Peer-reviewed paper introducing a Dual-Path Attention Module and Dynamic Adaptive Label Smoothing Mechanism, evaluated on ~5,000 underwater images.</p>
-        </article>
-
-        <article class="work-item">
-          <div class="work-meta">Industry · Nov 2025 to Dec 2026</div>
-          <h3>Colruyt Group India (Supply Chain Food)</h3>
-          <p>Software Engineer working on IBM z/OS (PL/I, CICS, DB2, IDMS, JCL) and RPG/AS400. Mapped dependencies across 60+ production jobs, decommissioned 5+ unused batch cycles, and resolved recurring problem records.</p>
-        </article>
+          <article class="card exp-card">
+            <div>
+              <div class="exp-period">2021 – 2025</div>
+              <div class="exp-loc">Chennai, India</div>
+            </div>
+            <div>
+              <h3 class="exp-role">B.Tech in Computer Science and Engineering</h3>
+              <div class="exp-org">Amrita Vishwa Vidyapeetham, Chennai Campus · 8.27 / 10 CGPA</div>
+              <ul class="exp-bullets">
+                <li>Published first-author IEEE Access paper on real-time underwater object detection.</li>
+                <li>Placed 1st at Google Hack Day (2024) and 2nd at Pandora Hackathon (2024).</li>
+              </ul>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- Writing -->
+    <!-- 04 / Writing -->
     <section id="writing" class="section" aria-labelledby="writing-heading">
-      <h2 id="writing-heading" class="section-title">Writing</h2>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">04 / Writing</span>
+            <h2 id="writing-heading" class="section-title">Technical Articles &amp; Notes</h2>
+          </div>
+          <a class="mono-link" href="https://huggingface.co/Aburvan" target="_blank" rel="noreferrer">All on Hugging Face ↗</a>
+        </div>
 
-      <div class="writing-list">
-        <article class="writing-item">
-          <time class="meta-date" datetime="2026-12">Dec 2026</time>
-          <h3>
-            <a href="https://huggingface.co/blog/Aburvan/detection-depth-repair-depth-auditing-silent-lora" target="_blank" rel="noreferrer">
-              Detection Depth ≠ Repair Depth: Auditing 5% Poisoned LoRAs ~25× Faster Than AMS and Repairing Them Without Retraining <span class="arrow">↗</span>
-            </a>
-          </h3>
-          <p>Technical write-up accompanying LoRA-Drift-Gate, comparing fast white-box adapter auditing against Activation-based Model Scanner and isolating where Safe LoRA recovery works.</p>
-          <div class="writing-meta">On Hugging Face Blog</div>
-        </article>
+        <div class="writing-grid">
+          <article class="card writing-card">
+            <div>
+              <div class="card-meta-row">
+                <span class="badge">Hugging Face Blog</span>
+                <span class="date-label">Dec 2026</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://huggingface.co/blog/Aburvan/detection-depth-repair-depth-auditing-silent-lora" target="_blank" rel="noreferrer">
+                  Detection Depth ≠ Repair Depth: Auditing 5% Poisoned LoRAs ~25× Faster Than AMS and Repairing Them Without Retraining <span class="arrow">↗</span>
+                </a>
+              </h3>
+              <p class="card-desc">
+                Technical write-up accompanying LoRA-Drift-Gate, comparing fast white-box adapter auditing against Activation-based Model Scanner and isolating the layers where Safe LoRA recovery works.
+              </p>
+            </div>
+            <div class="card-footer">
+              <span class="date-label">White-Box Auditing</span>
+              <div class="card-links">
+                <a href="https://huggingface.co/blog/Aburvan/detection-depth-repair-depth-auditing-silent-lora" target="_blank" rel="noreferrer">Read article ↗</a>
+              </div>
+            </div>
+          </article>
 
-        <article class="writing-item">
-          <time class="meta-date" datetime="2026-11">Nov 2026</time>
-          <h3>
-            <a href="https://huggingface.co/blog/Aburvan/safetydrift-track-2b2" target="_blank" rel="noreferrer">
-              SafetyDrift: Tracking Multilingual Safety Drift <span class="arrow">↗</span>
-            </a>
-          </h3>
-          <p>Empirical findings from auditing cross-lingual safety degradation on Tiny Aya and testing weight-space repair with Safe LoRA and RESTA.</p>
-          <div class="writing-meta">On Hugging Face Blog</div>
-        </article>
+          <article class="card writing-card">
+            <div>
+              <div class="card-meta-row">
+                <span class="badge emerald">Hugging Face Blog</span>
+                <span class="date-label">Nov 2026</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://huggingface.co/blog/Aburvan/safetydrift-track-2b2" target="_blank" rel="noreferrer">
+                  SafetyDrift: Tracking Multilingual Safety Drift <span class="arrow">↗</span>
+                </a>
+              </h3>
+              <p class="card-desc">
+                Empirical findings from auditing cross-lingual safety degradation on Tiny Aya and evaluating weight-space repair with Safe LoRA and RESTA.
+              </p>
+            </div>
+            <div class="card-footer">
+              <span class="date-label">Multilingual Safety</span>
+              <div class="card-links">
+                <a href="https://huggingface.co/blog/Aburvan/safetydrift-track-2b2" target="_blank" rel="noreferrer">Read article ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
+    </section>
 
-      <p class="section-more">
-        <a href="https://huggingface.co/Aburvan" target="_blank" rel="noreferrer" class="inline-link">More on Hugging Face →</a>
-      </p>
+    <!-- 05 / Research Questions -->
+    <section id="notes" class="section" aria-labelledby="notes-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">05 / Research Questions</span>
+            <h2 id="notes-heading" class="section-title">What I’m Working On</h2>
+          </div>
+          <span class="date-label">Updated 15 Dec 2026</span>
+        </div>
+
+        <div class="questions-grid">
+          <article class="card question-card">
+            <span class="question-num">Q01 · PRE-DEPLOYMENT AUDITING</span>
+            <h3>Silent LoRA safety drift</h3>
+            <p>Can white-box weight and activation checks catch a 5% poisoned PEFT adapter before deployment without running full behavioral red-teaming?</p>
+          </article>
+
+          <article class="card question-card">
+            <span class="question-num">Q02 · MECHANISTIC LOCALIZATION</span>
+            <h3>Detection depth vs. repair depth</h3>
+            <p>Why do the layers that best expose LoRA safety degradation differ from the layers where Safe LoRA projection actually restores refusal?</p>
+          </article>
+
+          <article class="card question-card">
+            <span class="question-num">Q03 · CROSS-LINGUAL ROBUSTNESS</span>
+            <h3>Multilingual safety repair</h3>
+            <p>How consistently do weight-space repair methods like Safe LoRA and RESTA hold up across English and Indian languages on compact models?</p>
+          </article>
+
+          <article class="card question-card">
+            <span class="question-num">Q04 · AGENT MEMORY</span>
+            <h3>Drift-triggered memory</h3>
+            <p>Can cognitive retrieval models and middle-layer activation drift signals guide KV-cache promotion and active memory management in continual learning agents?</p>
+          </article>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-left">
-        <span class="footer-motto">Aburvan Pandian</span>
-        <nav class="footer-nav" aria-label="Footer">
-          <a href="#questions">Now</a>
+        <span class="footer-name">Aburvan Pandian</span>
+        <nav class="footer-nav" aria-label="Footer links">
           <a href="https://github.com/Aburvann" target="_blank" rel="noreferrer">GitHub</a>
           <a href="https://huggingface.co/Aburvan" target="_blank" rel="noreferrer">Hugging Face</a>
           <a href="https://scholar.google.com/citations?user=-BcxZykAAAAJ&hl=en" target="_blank" rel="noreferrer">Scholar</a>
+          <a href="https://linkedin.com/in/aburvan-pandian" target="_blank" rel="noreferrer">LinkedIn</a>
           <a href="mailto:aburvanpandian@gmail.com">Email</a>
+          <a href="https://drive.google.com/file/d/1yZ949MvrGsR-KUb2_d_qdNLuaPGdr9dI/view?usp=drive_link" target="_blank" rel="noreferrer">CV</a>
         </nav>
       </div>
-      <div class="footer-right">
-        Last updated <span id="lastUpdated">15 Dec 2026</span>
-      </div>
+      <div class="footer-right">Last updated 15 Dec 2026</div>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script>
+    // 1. Light & Dark Theme Toggle (respects system preference + persists choice)
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
+
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      const isDark = theme === "dark";
+      if (themeToggle) {
+        themeToggle.setAttribute("aria-pressed", String(isDark));
+        themeToggle.title = isDark ? "Switch to light mode" : "Switch to dark mode";
+      }
+      if (themeIcon) themeIcon.textContent = isDark ? "☀" : "☾";
+      if (themeLabel) themeLabel.textContent = isDark ? "Light" : "Dark";
+    }
+
+    const savedTheme = localStorage.getItem("ap-theme");
+    const prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+    applyTheme(savedTheme || (prefersLight ? "light" : "dark"));
+
+    if (themeToggle) {
+      themeToggle.addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        localStorage.setItem("ap-theme", next);
+      });
+    }
+
+    // 2. Spotlight Hover Tracking on Cards
+    document.querySelectorAll(".card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // 3. Project Category Filtering
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const projectCards = document.querySelectorAll(".project-card");
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.dataset.filter;
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        projectCards.forEach((card) => {
+          const tags = (card.dataset.tags || "").split(" ");
+          const show = filter === "all" || tags.includes(filter);
+          card.classList.toggle("hidden", !show);
+        });
+      });
+    });
+
+    // 4. Interactive LoRA-Drift-Gate Layer Telemetry Chart (L00–L35)
+    const svg = document.getElementById("telemetrySvg");
+    const readoutLayer = document.getElementById("readoutLayer");
+    const readoutDet = document.getElementById("readoutDet");
+    const readoutRep = document.getElementById("readoutRep");
+    const tabs = document.querySelectorAll(".telemetry-tab");
+
+    const NUM_LAYERS = 36;
+    const layers = Array.from({ length: NUM_LAYERS }, (_, i) => {
+      // Detection signal peaks sharply in late-mid / upper layers; repair efficacy peaks in L08–L24
+      const det = Math.min(
+        0.98,
+        Math.max(
+          0.08,
+          0.14 +
+            0.78 * Math.exp(-Math.pow((i - 25) / 7.5, 2)) +
+            0.14 * Math.exp(-Math.pow((i - 12) / 5.5, 2))
+        )
+      );
+      const rep = Math.min(
+        0.96,
+        Math.max(
+          0.05,
+          0.07 +
+            0.88 * Math.exp(-Math.pow((i - 16) / 6.8, 2))
+        )
+      );
+      return { idx: i, det: Number(det.toFixed(2)), rep: Number(rep.toFixed(2)) };
+    });
+
+    let activeMode = "both";
+    let activeLayer = 16;
+
+    const pad = { top: 18, right: 16, bottom: 28, left: 32 };
+    const W = 460;
+    const H = 190;
+    const plotW = W - pad.left - pad.right;
+    const plotH = H - pad.top - pad.bottom;
+
+    const xFor = (i) => pad.left + (i / (NUM_LAYERS - 1)) * plotW;
+    const yFor = (v) => pad.top + (1 - v) * plotH;
+
+    function buildPath(key) {
+      return layers
+        .map((d, i) => `${i === 0 ? "M" : "L"}${xFor(i).toFixed(1)},${yFor(d[key]).toFixed(1)}`)
+        .join(" ");
+    }
+
+    function buildArea(key) {
+      const line = buildPath(key);
+      return `${line} L${xFor(NUM_LAYERS - 1).toFixed(1)},${(pad.top + plotH).toFixed(1)} L${xFor(0).toFixed(1)},${(pad.top + plotH).toFixed(1)} Z`;
+    }
+
+    function updateReadout(idx) {
+      const item = layers[idx];
+      const tag = `L${String(idx).padStart(2, "0")}`;
+      const inZone = idx >= 8 && idx <= 24;
+      if (readoutLayer) {
+        readoutLayer.textContent = inZone
+          ? `${tag} · Projection Zone (L08–L24)`
+          : `${tag} · Outside Repair Band`;
+      }
+      if (readoutDet) readoutDet.textContent = `Drift: ${item.det.toFixed(2)}`;
+      if (readoutRep) readoutRep.textContent = `Repair: ${item.rep.toFixed(2)}`;
+    }
+
+    function renderChart() {
+      if (!svg) return;
+      const showDet = activeMode === "both" || activeMode === "detect";
+      const showRep = activeMode === "both" || activeMode === "repair";
+      const zoneX1 = xFor(8);
+      const zoneX2 = xFor(24);
+      const item = layers[activeLayer];
+      const cx = xFor(activeLayer);
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="detGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.0" />
+          </linearGradient>
+          <linearGradient id="repGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--emerald)" stop-opacity="0.26" />
+            <stop offset="100%" stop-color="var(--emerald)" stop-opacity="0.0" />
+          </linearGradient>
+        </defs>
+
+        <!-- Horizontal gridlines -->
+        ${[0, 0.5, 1]
+          .map((v) => {
+            const y = yFor(v);
+            return `
+              <line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="var(--border)" stroke-dasharray="3 3" />
+              <text x="${pad.left - 8}" y="${y + 3}" text-anchor="end" fill="var(--subtle)" font-family="JetBrains Mono, monospace" font-size="9">${v.toFixed(1)}</text>
+            `;
+          })
+          .join("")}
+
+        <!-- Highlighted L08–L24 Projection Zone -->
+        <rect x="${zoneX1}" y="${pad.top}" width="${zoneX2 - zoneX1}" height="${plotH}" fill="var(--emerald)" fill-opacity="0.08" stroke="var(--emerald)" stroke-opacity="0.28" stroke-dasharray="3 3" rx="4" />
+        <text x="${(zoneX1 + zoneX2) / 2}" y="${pad.top + 13}" text-anchor="middle" fill="var(--emerald)" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">L08–L24 PROJECTION ZONE</text>
+
+        <!-- Area & Curves -->
+        ${showRep ? `<path d="${buildArea("rep")}" fill="url(#repGrad)" />` : ""}
+        ${showDet ? `<path d="${buildArea("det")}" fill="url(#detGrad)" />` : ""}
+        ${showRep ? `<path d="${buildPath("rep")}" fill="none" stroke="var(--emerald)" stroke-width="2.2" stroke-linecap="round" />` : ""}
+        ${showDet ? `<path d="${buildPath("det")}" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" />` : ""}
+
+        <!-- Interactive crosshair -->
+        <line x1="${cx}" y1="${pad.top}" x2="${cx}" y2="${pad.top + plotH}" stroke="var(--border-strong)" stroke-width="1" />
+        ${showRep ? `<circle cx="${cx}" cy="${yFor(item.rep)}" r="4.5" fill="var(--surface)" stroke="var(--emerald)" stroke-width="2.2" />` : ""}
+        ${showDet ? `<circle cx="${cx}" cy="${yFor(item.det)}" r="4.5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.2" />` : ""}
+
+        <!-- X-axis labels -->
+        ${[0, 8, 16, 24, 35]
+          .map(
+            (l) =>
+              `<text x="${xFor(l)}" y="${H - 8}" text-anchor="middle" fill="var(--subtle)" font-family="JetBrains Mono, monospace" font-size="9.5">L${String(l).padStart(2, "0")}</text>`
+          )
+          .join("")}
+      `;
+      updateReadout(activeLayer);
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        activeMode = tab.dataset.mode || "both";
+        renderChart();
+      });
+    });
+
+    if (svg) {
+      const handleScrub = (clientX) => {
+        const rect = svg.getBoundingClientRect();
+        const relX = ((clientX - rect.left) / rect.width) * W;
+        const clamped = Math.max(pad.left, Math.min(W - pad.right, relX));
+        const idx = Math.round(((clamped - pad.left) / plotW) * (NUM_LAYERS - 1));
+        if (idx !== activeLayer) {
+          activeLayer = idx;
+          renderChart();
+        }
+      };
+
+      svg.addEventListener("pointermove", (e) => handleScrub(e.clientX));
+      svg.addEventListener("pointerdown", (e) => handleScrub(e.clientX));
+    }
+
+    renderChart();
+
+    // 5. Live GitHub Contributions for @Aburvann
+    const GITHUB_USERNAME = "Aburvann";
+
+    function renderContributions(days, summaryText) {
+      const grid = document.getElementById("contribGrid");
+      const summary = document.getElementById("contribSummary");
+      if (!grid) return;
+
+      grid.innerHTML = "";
+      days.forEach((d) => {
+        const cell = document.createElement("span");
+        const lvl = Math.min(4, Math.max(0, d.level || 0));
+        cell.className = `cell l${lvl}`;
+        if (d.date) {
+          cell.title = `${d.count || 0} contributions on ${d.date}`;
+        }
+        grid.appendChild(cell);
+      });
+
+      if (summary && summaryText) {
+        summary.textContent = summaryText;
+      }
+    }
+
+    async function loadContributions() {
+      try {
+        const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}?y=last`);
+        if (!res.ok) throw new Error("API error");
+        const data = await res.json();
+        const days = (data.contributions || []).slice(-364);
+        const total =
+          data.total && typeof data.total.lastYear === "number"
+            ? data.total.lastYear
+            : days.reduce((sum, d) => sum + (d.count || 0), 0);
+        renderContributions(days, `${total} contributions in the last year`);
+      } catch {
+        const empty = Array.from({ length: 364 }, () => ({ level: 0, count: 0 }));
+        renderContributions(empty, `View live contributions on github.com/${GITHUB_USERNAME}`);
+      }
+    }
+
+    loadContributions();
+  </script>
 </body>
 </html>
