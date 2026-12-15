@@ -1,13 +1,14 @@
 # Aburvan Pandian — GitHub Pages Portfolio
 
-Static editorial portfolio ready for GitHub Pages.
+Self-contained, zero-dependency static portfolio ready to deploy on **GitHub Pages**.
 
-## Files
-- `index.html` — Bio, profile links (GitHub, Hugging Face, Google Scholar, LinkedIn, Email, CV), live GitHub contribution graph (`@Aburvann`), research questions, selected work, and Hugging Face writing.
-- `styles.css` — Minimalist light and dark theme styling.
-- `script.js` — Light/dark mode toggle (respects system preference and saves choice) and live GitHub contribution fetch for `Aburvann`.
+## Included Files
+- `index.html` — Single-file portfolio with obsidian dark & warm archival light modes, interactive LoRA-Drift-Gate layer telemetry (L00–L35), live `@Aburvann` GitHub activity heatmap, filterable projects, peer-reviewed publications, work experience, Hugging Face writing, and research questions.
+- `.nojekyll` — Tells GitHub Pages to serve the static files directly without Jekyll processing.
+- `README.md` — Deployment guide.
 
-## Deploy on GitHub Pages
-1. Create a repository (e.g., `portfolio` or `Aburvann.github.io`).
-2. Extract and push `index.html`, `styles.css`, `script.js`, and `README.md` to the `main` branch.
-3. In GitHub: **Settings → Pages** → **Deploy from a branch** → `main` / `/(root)` → **Save**.
+## Deploy to GitHub Pages
+1. Create a GitHub repository (e.g., `Aburvann.github.io` for a root domain, or `portfolio` for `https://aburvann.github.io/portfolio/`).
+2. Extract this ZIP and push `index.html`, `.nojekyll`, and `README.md` to the `main` branch.
+3. In your repository on GitHub, go to **Settings → Pages**.
+4. Under **Build and deployment → Source**, choose **Deploy from a branch**, select **`main`** and **`/(root)`**, then click **Save**.
