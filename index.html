@@ -1,93 +1,198 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Aburvan Pandian is a software engineer working on LLM safety, LoRA adapter repair, and continual learning.">
-  <title>Aburvan Pandian · AI Safety &amp; Continual Learning</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aburvan Pandian</title>
+  <meta name="description" content="Aburvan Pandian. AI safety engineering, white-box LLM auditing, and systems work." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header" id="top">
-    <div class="shell header-inner">
-      <a class="brand" href="#top">Aburvan Pandian</a>
-      <nav aria-label="Main navigation">
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="site-title">Aburvan Pandian</a>
+      <nav class="site-nav" aria-label="Primary">
         <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#writing">Writing</a>
+        <a href="#questions">Notes</a>
         <a href="#about">About</a>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch color theme" aria-pressed="false" title="Toggle light/dark mode">☾</button>
       </nav>
     </div>
   </header>
 
-  <main class="shell" id="main">
-    <section class="intro" aria-labelledby="intro-title">
-      <p class="role">Software Engineer · Chennai, India</p>
-      <h1 id="intro-title">AI safety &amp;<br>continual learning</h1>
-      <p class="intro-copy">I study how fine-tuning changes LLM safety and how replay sampling affects what models retain as they learn new tasks.</p>
-      <ul class="profiles" aria-label="Profiles">
-        <li><a href="https://github.com/Aburvann">GitHub</a></li>
-        <li><a href="https://huggingface.co/Aburvan">Hugging Face</a></li>
-        <li><a href="https://www.linkedin.com/in/aburvan-pandian/">LinkedIn</a></li>
-        <li><a href="https://scholar.google.com/citations?user=-BcxZykAAAAJ&amp;hl=en">Google Scholar</a></li>
+  <main id="content" class="container">
+    <div id="top" class="breadcrumb" aria-hidden="true">/</div>
+
+    <!-- Intro / Hero -->
+    <section id="about" class="hero">
+      <h1 class="intro-name">Aburvan Pandian.</h1>
+      <p class="intro-bio">
+        I am based in Chennai, India, with a B.Tech in Computer Science from Amrita Vishwa Vidyapeetham.
+        After a year maintaining legacy IBM z/OS mainframe systems at Colruyt Group India, I focus on
+        white-box LLM safety auditing, training-free LoRA repair, and continual learning systems.
+      </p>
+
+      <ul class="link-row" aria-label="Profile links">
+        <li><a href="https://github.com/Aburvann" target="_blank" rel="noreferrer">GitHub <span class="arrow">↗</span></a></li>
+        <li><a href="https://huggingface.co/Aburvan" target="_blank" rel="noreferrer">Hugging Face <span class="arrow">↗</span></a></li>
+        <li><a href="https://scholar.google.com/citations?user=-BcxZykAAAAJ&hl=en" target="_blank" rel="noreferrer">Google Scholar <span class="arrow">↗</span></a></li>
+        <li><a href="https://linkedin.com/in/aburvan-pandian" target="_blank" rel="noreferrer">LinkedIn <span class="arrow">↗</span></a></li>
+        <li><a href="mailto:aburvanpandian@gmail.com">Email <span class="arrow">↗</span></a></li>
+        <li><a href="https://drive.google.com/file/d/1yZ949MvrGsR-KUb2_d_qdNLuaPGdr9dI/view?usp=drive_link" target="_blank" rel="noreferrer">CV <span class="arrow">↗</span></a></li>
       </ul>
     </section>
 
-    <section id="research" class="research" aria-labelledby="research-title">
-      <h2 id="research-title">Selected research</h2>
+    <!-- GitHub Contributions -->
+    <section class="section contrib-section" aria-labelledby="contrib-heading">
+      <div class="section-header-row">
+        <h2 id="contrib-heading" class="section-label">GitHub contributions <span>in the last year</span></h2>
+        <a id="ghProfileLink" class="mono-link" href="https://github.com/Aburvann" target="_blank" rel="noreferrer">@Aburvann ↗</a>
+      </div>
 
-      <article class="project">
-        <img src="assets/lora-drift-gate.png" width="1672" height="941"
-          alt="Illustrated stack of model layers with the middle band highlighted.">
-        <div class="project-copy">
-          <p class="topic">LLM safety · Open source</p>
-          <h3><code>lora-drift-gate</code></h3>
-          <p>I built a Python CLI to detect and repair safety drift in LoRA adapters. In experiments on Qwen2.5-3B and Llama 3.1 8B, the depth of peak drift differed from the depth where repair was effective.</p>
-          <p class="finding">On Llama 3.1 8B, soft mid-layer repair reduced the attack success rate from 24.5% to 15.5% and retained 96.5% of the supervised fine-tuning gain.</p>
-          <div class="project-links">
-            <a href="https://github.com/Aburvann/lora-drift-gate">GitHub repository <span aria-hidden="true">↗</span></a>
-            <a href="https://huggingface.co/blog/Aburvan/detection-depth-repair-depth-auditing-silent-lora">Hugging Face article <span aria-hidden="true">↗</span></a>
+      <div class="contrib-card">
+        <div class="contrib-months" aria-hidden="true">
+          <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
+          <span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+        </div>
+        <div id="contribGrid" class="contrib-grid" role="img" aria-label="GitHub contribution heatmap for Aburvann"></div>
+        <div class="contrib-footer">
+          <span id="contribSummary" class="muted-small">Loading contributions for @Aburvann...</span>
+          <div class="contrib-legend" aria-hidden="true">
+            <span>Less</span>
+            <i class="cell l0"></i>
+            <i class="cell l1"></i>
+            <i class="cell l2"></i>
+            <i class="cell l3"></i>
+            <i class="cell l4"></i>
+            <span>More</span>
           </div>
         </div>
-      </article>
-
-      <article class="project">
-        <img src="assets/safetydrift.png" width="1672" height="941" loading="lazy"
-          alt="SafetyDrift cover listing Tiny Aya Fire and the four languages evaluated.">
-        <div class="project-copy">
-          <p class="topic">Multilingual LLM evaluation</p>
-          <h3>SafetyDrift</h3>
-          <p>I evaluated how fine-tuning affected Tiny Aya Fire across English, Hindi, Tamil, and Tanglish. I used 160 prompts and two LLM judges to measure unsafe responses, over-refusal, and task performance.</p>
-          <p class="finding">In one run, Safe LoRA reduced unsafe responses from 68.4% to 18.2% without retraining, with zero observed refusals on benign prompts.</p>
-          <div class="project-links">
-            <a href="https://huggingface.co/blog/Aburvan/safetydrift-track-2b2">Project write-up <span aria-hidden="true">↗</span></a>
-            <a href="https://huggingface.co/spaces/Aburvan/SafetyDrift">Demo <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </article>
-
-      <article class="project">
-        <img src="assets/continual-learning.png" width="1672" height="941" loading="lazy"
-          alt="A replay loop repeatedly selects a small group of examples from a larger buffer.">
-        <div class="project-copy">
-          <p class="topic">Continual learning · Experience replay</p>
-          <h3>Cognitive-Inspired Memory Retrieval</h3>
-          <p>I built a PyTorch pipeline to compare ACT-R-inspired retrieval and other replay strategies across 10 sequential CIFAR-100 tasks. Similarity-based replay repeatedly selected a subset of examples, reaching about 57% of the stored buffer.</p>
-          <p class="finding">Enforcing full replay coverage improved backward transfer from −0.528 to −0.500. Random replay achieved the highest final accuracy.</p>
-        </div>
-      </article>
+      </div>
     </section>
 
-    <section id="about" class="about" aria-labelledby="about-title">
-      <h2 id="about-title">About</h2>
-      <p>I’m a Software Engineer at Colruyt Group India and a Computer Science graduate from Amrita Vishwa Vidyapeetham. My research spans LLM safety, continual learning, and earlier work on underwater object detection.</p>
+    <!-- Questions I'm working on -->
+    <section id="questions" class="section" aria-labelledby="questions-heading">
+      <div class="section-header-row">
+        <h2 id="questions-heading" class="section-title">Questions I’m working on</h2>
+        <span class="meta-date">Updated 15 Dec 2026</span>
+      </div>
+
+      <div class="questions-grid">
+        <article class="question-item">
+          <h3>Silent LoRA safety drift</h3>
+          <p>Can white-box weight and activation checks catch a 5% poisoned PEFT adapter before deployment without full behavioral red-teaming?</p>
+        </article>
+        <article class="question-item">
+          <h3>Detection depth vs. repair depth</h3>
+          <p>Why do the layers that best expose LoRA safety degradation differ from the layers where Safe LoRA projection actually restores refusal?</p>
+        </article>
+        <article class="question-item">
+          <h3>Multilingual safety repair</h3>
+          <p>How consistently do weight-space repair methods like Safe LoRA and RESTA hold up across English and Indian languages on compact models?</p>
+        </article>
+        <article class="question-item">
+          <h3>Drift-triggered memory</h3>
+          <p>Can cognitive retrieval models and middle-layer activation drift signals guide active memory management in continual learning agents?</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Selected work -->
+    <section id="research" class="section" aria-labelledby="work-heading">
+      <h2 id="work-heading" class="section-title">Selected work</h2>
+
+      <div class="work-list">
+        <article id="projects" class="work-item">
+          <div class="work-meta">Project · AI Safety · Dec 2026</div>
+          <h3><a href="https://github.com/Aburvann/LoRA-Drift-Gate" target="_blank" rel="noreferrer">LoRA-Drift-Gate <span class="arrow">↗</span></a></h3>
+          <p>White-box auditing and training-free Safe LoRA recovery gate for PEFT adapters. Benchmarked on Qwen2.5-3B-Instruct and Llama-3.1-8B against Google's Activation-based Model Scanner.</p>
+        </article>
+
+        <article class="work-item">
+          <div class="work-meta">Hugging Face Space · Nov 2026</div>
+          <h3><a href="https://huggingface.co/spaces/Aburvan/SafetyDrift" target="_blank" rel="noreferrer">SafetyDrift <span class="arrow">↗</span></a></h3>
+          <p>Empirical pipeline and interactive Space auditing multilingual safety drift and weight-space repair via Safe LoRA and RESTA on Tiny Aya.</p>
+        </article>
+
+        <article class="work-item">
+          <div class="work-meta">Project · Continual Learning</div>
+          <h3><a href="https://github.com/Aburvann/jubilant-spork" target="_blank" rel="noreferrer">ACT-R Continual Learning &amp; Memory Retrieval <span class="arrow">↗</span></a></h3>
+          <p>Continual learning and cognitive memory retrieval framework exploring activation-based recall and long-term knowledge retention.</p>
+        </article>
+
+        <article class="work-item">
+          <div class="work-meta">IEEE Access · 2025 · First author</div>
+          <h3><a href="https://ieeexplore.ieee.org/document/10833620/" target="_blank" rel="noreferrer">Enhanced YOLO Framework Featuring DPAM and DALSM for Real-Time Underwater Object Detection <span class="arrow">↗</span></a></h3>
+          <p>Peer-reviewed paper introducing a Dual-Path Attention Module and Dynamic Adaptive Label Smoothing Mechanism, evaluated on ~5,000 underwater images.</p>
+        </article>
+
+        <article class="work-item">
+          <div class="work-meta">Industry · Nov 2025 to Dec 2026</div>
+          <h3>Colruyt Group India (Supply Chain Food)</h3>
+          <p>Software Engineer working on IBM z/OS (PL/I, CICS, DB2, IDMS, JCL) and RPG/AS400. Mapped dependencies across 60+ production jobs, decommissioned 5+ unused batch cycles, and resolved recurring problem records.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Writing -->
+    <section id="writing" class="section" aria-labelledby="writing-heading">
+      <h2 id="writing-heading" class="section-title">Writing</h2>
+
+      <div class="writing-list">
+        <article class="writing-item">
+          <time class="meta-date" datetime="2026-12">Dec 2026</time>
+          <h3>
+            <a href="https://huggingface.co/blog/Aburvan/detection-depth-repair-depth-auditing-silent-lora" target="_blank" rel="noreferrer">
+              Detection Depth ≠ Repair Depth: Auditing 5% Poisoned LoRAs ~25× Faster Than AMS and Repairing Them Without Retraining <span class="arrow">↗</span>
+            </a>
+          </h3>
+          <p>Technical write-up accompanying LoRA-Drift-Gate, comparing fast white-box adapter auditing against Activation-based Model Scanner and isolating where Safe LoRA recovery works.</p>
+          <div class="writing-meta">On Hugging Face Blog</div>
+        </article>
+
+        <article class="writing-item">
+          <time class="meta-date" datetime="2026-11">Nov 2026</time>
+          <h3>
+            <a href="https://huggingface.co/blog/Aburvan/safetydrift-track-2b2" target="_blank" rel="noreferrer">
+              SafetyDrift: Tracking Multilingual Safety Drift <span class="arrow">↗</span>
+            </a>
+          </h3>
+          <p>Empirical findings from auditing cross-lingual safety degradation on Tiny Aya and testing weight-space repair with Safe LoRA and RESTA.</p>
+          <div class="writing-meta">On Hugging Face Blog</div>
+        </article>
+      </div>
+
+      <p class="section-more">
+        <a href="https://huggingface.co/Aburvan" target="_blank" rel="noreferrer" class="inline-link">More on Hugging Face →</a>
+      </p>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="shell footer-inner">
-      <span>Aburvan Pandian</span>
-      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-motto">Aburvan Pandian</span>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="#questions">Now</a>
+          <a href="https://github.com/Aburvann" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://huggingface.co/Aburvan" target="_blank" rel="noreferrer">Hugging Face</a>
+          <a href="https://scholar.google.com/citations?user=-BcxZykAAAAJ&hl=en" target="_blank" rel="noreferrer">Scholar</a>
+          <a href="mailto:aburvanpandian@gmail.com">Email</a>
+        </nav>
+      </div>
+      <div class="footer-right">
+        Last updated <span id="lastUpdated">15 Dec 2026</span>
+      </div>
     </div>
   </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
